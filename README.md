@@ -24,7 +24,7 @@ Yann DE NZOGHE | Data Scientist | Machine Learning Engineer | Data Analyst | Dat
 ## 🚀 Projets récents
 ### 📌 1. Portfolio Personnel  
 Un site web professionnel multilingue (Français / Anglais) présentant mon profil, mes compétences, mes projets et mes formations.  
-🔗 [Voir le site](https://yannozghe.github.io/Portfolio-Yann/)  
+🔗 [Voir le site](https://yannozghe.github.io/)  
 💻 **Technos** : HTML, CSS, JavaScript, GitHub Pages  
 
 ---
