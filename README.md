@@ -41,8 +41,7 @@ Chatbot capable de traduire les questions d’utilisateurs en requêtes SQL sur 
 ---
 
 ## 📫 Me contacter
-- 📧 **Email** : [votre.email@example.com](mailto:votre.email@example.com)
-- 💼 **LinkedIn** : [Mon profil](https://www.linkedin.com/in/ton-lien)
+- 💼 **LinkedIn** : [Mon profil](https://www.linkedin.com/in/yann-de-nzoghe/)
 - 🐙 **GitHub** : [Mes projets](https://github.com/Yannozghe)
 
 ---
