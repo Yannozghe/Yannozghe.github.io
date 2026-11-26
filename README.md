@@ -1,49 +1,87 @@
-<h1 align="center">👋 Bonjour, je suis Yann DE NZOGHE</h1>
-<h3 align="center">Étudiant en intelligence artificielle et sciences des données à Aivancity | Data Science, IA & Cloud Computing</h3>
+# Bonjour, je suis Yann DE NZOGHE 👋
 
----
+**Étudiant en Master Intelligence Artificielle & Sciences des données à Aivancity**
 
-## 🙋‍♂️ À propos de moi
-🎓 Actuellement étudiant à **Aivancity School for Technology Businesss & Society**, je suis passionné par la **data science**, l’**intelligence artificielle**, et le **cloud computing**.  
-💡 J’aime travailler sur des projets qui allient **analyse de données** et **technologies innovantes** pour résoudre des problèmes concrets.  
-🌍 Ouvert aux **opportunités professionnelles** en alternance dans le domaine de la data et de l’IA.
+Je développe des solutions pour préparer et analyser les données, automatiser des traitements et faciliter l’accès à l’information grâce à l’IA.
 
----
+Je recherche une **alternance ou un stage alterné en Data / IA**, au rythme de **3 semaines en entreprise et 1 semaine en formation**.
 
-## 💼 Domaines de compétences
-- **Data Science & IA** : Analyse de données, Machine Learning, Deep Learning
-- **Cloud Computing** : AWS, Azure, Google Cloud
-- **Développement Web** : HTML, CSS, JavaScript, Flask
-- **Bases de données** : SQL, MongoDB
-- **Outils & Langages** : Python, Git, Streamlit, TensorFlow, Keras
+📍 Cachan, Île-de-France  
+🌐 [Mon portfolio](https://yannozghe.github.io/)   
+💼 [Mon LinkedIn](https://www.linkedin.com/in/yann-de-nzoghe/)
 
----
+## Mes compétences principales
 
-## 🚀 Projets récents
-### 📌 1. Portfolio Personnel  
-Un site web professionnel multilingue (Français / Anglais) présentant mon profil, mes compétences, mes projets et mes formations.  
-🔗 [Voir le site](https://yannozghe.github.io/)  
-💻 **Technos** : HTML, CSS, JavaScript, GitHub Pages  
+- **Analyse de données & BI :** Python, Pandas, SQL, Excel, Power BI, préparation de données et tableaux de bord.
+- **Automatisation & Développement :** Flask, pipelines de traitement, workflows Python et architecture applicative 3-tiers.
+- **IA générative & NLP :** LangChain, architectures RAG, LLaMA-3, Oracle et expérimentation de modèles locaux avec Ollama.
+- **Machine Learning & Computer Vision :** Scikit-learn, TensorFlow, Keras, OpenCV, YOLOv5, classification et évaluation de modèles.
 
----
+**Anglais : B2**
 
-### 📌 2. Détection d’émotions faciales  
-Application utilisant un modèle pré-entraîné pour détecter en temps réel les émotions à partir d’images ou de webcam.  
-🔍 **Objectif** : Analyse émotionnelle pour application éducative (enfants 5-15 ans).  
-💻 **Technos** : Python, TensorFlow, Keras, OpenCV, DeepFace  
+## Quelques réalisations de mon parcours
 
----
+### Analyse de données et tableaux de bord — Troopy
 
-### 📌 3. Chatbot RAG pour base de données  
-Chatbot capable de traduire les questions d’utilisateurs en requêtes SQL sur une base Oracle, puis de reformuler les réponses en langage naturel.  
-💻 **Technos** : LangChain, GPT, Excel, Python  
+**Besoin :** comprendre l’utilisation d’une flotte de véhicules et identifier des améliorations opérationnelles.
 
----
+**Ma contribution :**
+- Nettoyage et croisement de données clients et véhicules avec SQL et Excel.
+- Création de tableaux de bord Power BI pour suivre l’activité.
+- Présentation de recommandations concernant l’organisation des points de retrait.
 
-## 📫 Me contacter
-- 💼 **LinkedIn** : [Mon profil](https://www.linkedin.com/in/yann-de-nzoghe/)
-- 🐙 **GitHub** : [Mes projets](https://github.com/Yannozghe)
+**Outils :** SQL, Excel, Power BI.
 
----
+### Automatisation de processus — Aivancity
 
-⭐ *N’hésitez pas à me suivre pour découvrir mes futurs projets !*
+**Besoin :** digitaliser des tâches internes récurrentes et préparer les données nécessaires à leur fonctionnement.
+
+**Ma contribution :**
+- Développement de workflows d’automatisation et de traitements de données.
+- Création d’interfaces Flask au sein d’une architecture 3-tiers.
+- Structuration des bases de données et documentation des fonctionnalités.
+
+**Outils :** Python, Flask, SQL.
+
+### Assistant conversationnel RAG — Metapolis
+
+**Besoin :** faciliter la recherche et la restitution d’informations aux utilisateurs.
+
+**Ma contribution :**
+- Développement d’un chatbot RAG avec LangChain et LLaMA-3.
+- Intégration d’une base Oracle.
+- Adaptation du comportement conversationnel avec les équipes métier.
+
+**Outils :** Python, LangChain, LLaMA-3, Oracle.
+
+## Projets académiques et personnels
+
+### Chatbot d’interrogation d’une base Oracle — Projet Aivancity
+
+Développement d’une application traduisant des questions en langage naturel en requêtes SQL, puis restituant les résultats aux utilisateurs.
+
+- Orchestration des échanges entre le modèle et Oracle avec LangChain.
+- Expérimentation de modèles OpenAI puis de modèles locaux via Ollama.
+- Travail sur la pertinence des réponses.
+
+**Outils :** Python, SQL, Oracle, LangChain, Ollama.
+
+### Portfolio personnel
+
+Conception d’un site présentant mon parcours, mes compétences et mes réalisations.
+
+**Technologies :** HTML, CSS, JavaScript, GitHub Pages.
+
+🔗 [Consulter mon portfolio](https://yannozghe.github.io/)
+
+## À propos des projets professionnels
+
+Certains projets de mon parcours ne disposent pas de code public pour des raisons de confidentialité.
+
+Je peux présenter ma contribution et ma démarche dans les limites des informations autorisées à être partagées. Les projets académiques et personnels sont identifiés séparément.
+
+## Me contacter
+
+Vous recherchez un profil junior pour contribuer à des projets d’analyse de données, de reporting, d’automatisation ou d’IA ?
+
+💼 [LinkedIn](https://www.linkedin.com/in/yann-de-nzoghe/)
