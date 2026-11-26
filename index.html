@@ -1,451 +1,851 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yann DE NZOGHE</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style1.css">
-    <style>
-        /* Styles pour le menu mobile */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            z-index: 1000;
-        }
-        
-        .hamburger div {
-            width: 25px;
-            height: 3px;
-            background-color: #333;
-            margin: 5px;
-            transition: all 0.3s ease;
-        }
-        
-        @media (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-            
-            .header-nav ul {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                height: 100vh;
-                width: 70%;
-                background-color: white;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                transition: right 0.5s ease;
-                box-shadow: -5px 0 10px rgba(0,0,0,0.1);
-                z-index: 999;
-                padding-top: 80px;
-            }
-            
-            .header-nav ul.active {
-                right: 0;
-            }
-            
-            .header-nav li {
-                margin: 1.5rem 0;
-                opacity: 0;
-            }
-            
-            .hamburger.active div:nth-child(1) {
-                transform: rotate(-45deg) translate(-5px, 6px);
-            }
-            
-            .hamburger.active div:nth-child(2) {
-                opacity: 0;
-            }
-            
-            .hamburger.active div:nth-child(3) {
-                transform: rotate(45deg) translate(-5px, -6px);
-            }
-        }
-        
-        /* Animation des liens */
-        @keyframes navLinkFade {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        /* Compensation pour le header fixe */
-        section {
-            scroll-margin-top: 100px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Yann DE NZOGHE, étudiant en Master Intelligence Artificielle et Sciences des données à Aivancity. Analyse de données, Power BI, SQL, automatisation Python et IA générative.">
+  <meta name="theme-color" content="#142f43">
+  <title>Yann DE NZOGHE — Data, BI & IA</title>
+
+  <style>
+    :root {
+      --navy: #142f43;
+      --blue: #225f88;
+      --teal: #087d78;
+      --ink: #203447;
+      --muted: #586b79;
+      --background: #f5f7fa;
+      --white: #fff;
+      --border: #dce4eb;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    button, select { font: inherit; }
+    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid #d78c19;
+      outline-offset: 5px;
+    }
+    h1, h2, h3, h4 { line-height: 1.2; color: var(--navy); }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.3rem); letter-spacing: -.045em; margin: 16px 0 24px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.03em; margin: 8px 0 16px; }
+    h3 { font-size: 1.3rem; margin: 0 0 14px; }
+    p { margin: 0 0 16px; }
+    ul { padding-left: 22px; }
+    li + li { margin-top: 7px; }
+    section { padding: 64px 0; scroll-margin-top: 95px; }
+    .container { max-width: 1120px; margin: auto; padding: 0 24px; }
+    .eyebrow {
+      color: var(--teal);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .muted, .section-intro { color: var(--muted); }
+    .section-intro { max-width: 760px; margin-bottom: 30px; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      background: white;
+      padding: 12px 18px;
+      z-index: 100;
+    }
+    .skip-link:focus { top: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand { color: var(--navy); font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .nav-links li + li { margin: 0; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--teal); }
+    .header-controls { display: flex; align-items: center; gap: 10px; }
+    .language-select {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px;
+      color: var(--ink);
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .hero { padding: 80px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 270px; gap: 60px; align-items: center; }
+    .hero-description { font-size: 1.1rem; max-width: 720px; color: var(--muted); }
+    .availability {
+      margin: 24px 0;
+      padding: 16px 20px;
+      border-left: 4px solid var(--teal);
+      background: #eaf4f2;
+      border-radius: 0 10px 10px 0;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 100px 100px 24px 24px;
+      background: #e5ecf0;
+      box-shadow: 16px 16px 0 #deeceb;
+    }
+    .photo-placeholder {
+      aspect-ratio: 4/5;
+      border-radius: 100px 100px 24px 24px;
+      background: var(--navy);
+      color: white;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 800;
+    }
+    .photo-placeholder:not([hidden]) { display: flex; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 18px;
+      border: 1px solid var(--navy);
+      border-radius: 9px;
+      background: var(--navy);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: .92rem;
+    }
+    .button:hover { background: var(--blue); border-color: var(--blue); }
+    .button.secondary { background: transparent; color: var(--navy); border-color: var(--border); }
+    .button.secondary:hover { background: #e9eef3; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .project-number { font-size: .82rem; font-weight: 800; color: var(--teal); margin-bottom: 18px; }
+    .project-context { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+    .project-card h4 {
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .73rem;
+      color: var(--teal);
+      margin: 22px 0 8px;
+    }
+    .project-card p, .project-card li { font-size: .93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .tags li, .tags li + li {
+      margin: 0;
+      padding: 4px 9px;
+      background: #edf3f7;
+      border-radius: 6px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .skill-grid p { margin: 0; color: var(--muted); }
+    .academic { margin-top: 24px; }
+    .academic ul { margin-bottom: 0; }
+
+    .timeline { border-left: 2px solid var(--border); margin-left: 8px; padding-left: 28px; }
+    .job { position: relative; padding: 0 0 32px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      position: absolute;
+      top: 6px;
+      left: -35px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid var(--background);
+    }
+    .job h3 { font-size: 1.13rem; margin-bottom: 5px; }
+    .job .meta { color: var(--muted); font-size: .84rem; margin-bottom: 10px; }
+    .job ul { margin: 0; }
+    details {
+      padding: 16px 20px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    details .job { margin-top: 24px; }
+    details .job::before { display: none; }
+
+    .education-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .contact-section {
+      background: var(--navy);
+      color: white;
+      border-radius: 24px;
+      padding: 42px;
+    }
+    .contact-section h2 { color: white; }
+    .contact-section p { color: #d5e1e9; max-width: 720px; }
+    .contact-section .eyebrow { color: #92d7cd; }
+    .contact-section .button { background: white; color: var(--navy); border-color: white; }
+    .contact-section .button.secondary { background: transparent; color: white; border-color: #718594; }
+    footer { padding: 25px 0 36px; color: var(--muted); font-size: .85rem; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 1000px) {
+      .header-inner { flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+      .header-controls { margin-left: auto; }
+      nav { width: 100%; order: 3; }
+      .nav-links { justify-content: center; }
+      .hero-grid { gap: 30px; grid-template-columns: 1fr 220px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 90px; }
+      .container { padding: 0 18px; }
+      section { padding: 42px 0; }
+      .header-inner { min-height: 72px; gap: 10px; }
+      .brand { font-size: .92rem; }
+      .menu-toggle { display: inline-block; }
+      nav { display: none; }
+      nav.open { display: block; }
+      .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links a { display: block; padding: 12px 0; }
+      .hero { padding-top: 44px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .portrait { order: -1; width: 130px; }
+      .hero-photo { border-radius: 22px; aspect-ratio: 1; box-shadow: 8px 8px 0 #deeceb; }
+      .photo-placeholder { border-radius: 22px; aspect-ratio: 1; font-size: 2.5rem; }
+      .skill-grid, .education-grid { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+      .contact-section { padding: 28px 22px; }
+      .actions .button { flex-grow: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
+
 <body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
-    <header class="sticky-header">
-        <div class="header-container">
-            <h1 class="header-name">Yann DE NZOGHE</h1>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#profil">Yann DE NZOGHE</a>
 
-            <!-- Menu Hamburger -->
-            <div class="hamburger">
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
+      <nav id="navigation" aria-label="Navigation principale" data-i18n-aria="navLabel">
+        <ul class="nav-links">
+          <li><a href="#profil" data-i18n="navProfile">Profil</a></li>
+          <li><a href="#projets" data-i18n="navProjects">Réalisations</a></li>
+          <li><a href="#competences" data-i18n="navSkills">Compétences</a></li>
+          <li><a href="#experience" data-i18n="navExperience">Parcours</a></li>
+          <li><a href="#formation" data-i18n="navEducation">Formation</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
 
-            <!-- Navigation -->
-            <nav class="header-nav">
-                <ul>
-                    <li><a href="#profil" class="nav-link">Profil</a></li>
-                    <li><a href="#experience" class="nav-link">Expérience</a></li>
-                    <li><a href="#competences" class="nav-link">Compétences</a></li>
-                    <li><a href="#projets" class="nav-link">Projets</a></li>
-                    <li><a href="#formation" class="nav-link">Formation</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </nav>
+      <div class="header-controls">
+        <select id="languageSelector" class="language-select" aria-label="Langue du site" data-i18n-aria="languageLabel">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-i18n="menu">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <div class="header-right">
-                <select id="languageSelector" class="language-selector">
-                    <option value="fr">🇫🇷 Français</option>
-                    <option value="en">🇬🇧 English</option>
-                </select>
-                <img src="profile-pic.png" alt="Photo de profil" class="header-photo">
-            </div>
+  <main id="contenu">
+    <section id="profil" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Portfolio · Yann DE NZOGHE</span>
+          <h1 data-i18n="heroTitle">Data, Business Intelligence & automatisation Python</h1>
+          <p class="hero-description" data-i18n="heroIntro">
+            Étudiant en Master Intelligence Artificielle & Sciences des données à Aivancity, je prépare et analyse des données, développe des tableaux de bord et conçois des applications d’IA générative.
+          </p>
+          <p class="hero-description" data-i18n="heroApproach">
+            Mes expériences associent développement technique, compréhension des besoins métier et restitution des résultats.
+          </p>
+          <div class="availability">
+            <strong data-i18n="availabilityTitle">Recherche d’alternance ou de stage alterné</strong><br>
+            <span data-i18n="availabilityDetails">3 semaines en entreprise / 1 semaine en formation · Cachan, Île-de-France</span>
+          </div>
+          <div class="actions">
+            <a class="button" href="#projets" data-i18n="viewProjects">Découvrir mes réalisations</a>
+            <a class="button secondary" href="#cv" data-i18n="viewCV">Télécharger mon CV</a>
+            <a class="button secondary" href="mailto:yannoel2002@gmail.com" data-i18n="contactMe">Me contacter</a>
+          </div>
         </div>
-    </header>
+        <div class="portrait">
+          <img id="profilePhoto" class="hero-photo" src="images/profile-pic.png" alt="Portrait de Yann DE NZOGHE" data-i18n-alt="photoAlt" width="270" height="338">
+          <div id="photoPlaceholder" class="photo-placeholder" hidden aria-hidden="true">YN</div>
+        </div>
+      </div>
+    </section>
 
-    <main>
-        <section id="profil">
-            <img src="profile-pic.png" alt="Photo de Yann Noël" class="photo-profil">
-            <h2 data-i18n="welcome">Bienvenue 👋</h2>
-            <p data-i18n="intro1">Je suis Yann DE NZOGHE, étudiant en première année de Master Intelligence Artificielle et Sciences des données à Aivancity Paris-Cachan à la recherche d'une alternance.</p>
-            <p data-i18n="intro2">Si vous êtes une entreprise ambitieuse à la recherche d'un profil sachant extraire des insights précieux de leurs données, automatiser et optimiser leurs processus grâce à l’intelligence artificielle, RENCONTRONS NOUS!</p>
-        </section>
+    <section id="projets">
+      <div class="container">
+        <span class="eyebrow" data-i18n="projectsEyebrow">Du besoin au livrable</span>
+        <h2 data-i18n="projectsTitle">Trois réalisations de mon parcours</h2>
+        <p class="section-intro" data-i18n="projectsIntro">
+          Des exemples de mes contributions en analyse de données, automatisation et intelligence artificielle.
+        </p>
 
-       <section id="experience">
-            <h2>Expériences professionnelles</h2>
-
-            <div class="job">
-                <h3>Développeur de chatbot – <span>Atos</span></h3>
-                <p><em>Jan - Mar 2023 | Paris, France</em></p>
-                <ul>
-                    <li>Création d’un corpus multilocuteur pour un environnement universitaire</li>
-                    <li>Collecte, filtrage, catégorisation et transcription de données audio diverses</li>
-                    <li>Établissement d’un corpus entièrement documenté</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Machine Learning Développeur – <span>PITCHBOY</span></h3>
-                <p><em>Sep - Déc 2023 | Paris, France</em></p>
-                <ul>
-                    <li>Analyse des sentiments dans les interactions vidéo/textuelles avec une IA</li>
-                    <li>Transcription vidéo → texte, analyse des émotions via API, machine learning</li>
-                    <li>Déduction de métriques clés à partir des données</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Analyste de données juridiques – <span>Aivancity</span></h3>
-                <p><em>Juin - Août 2023 | Paris, France</em></p>
-                <ul>
-                    <li>Récupération et analyse de décisions juridiques via API</li>
-                    <li>Modèle ML pour classifier et extraire des informations : cour, demandeur, défendeur</li>
-                    <li>Visualisations interactives des résultats</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Consultant Data – <span>Troopy</span></h3>
-                <p><em>Oct - Déc 2022 | Paris, France</em></p>
-                <ul>
-                    <li>Analyse des trajets clients et performances de la flotte</li>
-                    <li>Optimisation de l’expérience client via des points de retrait mieux répartis</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Analyste de tendances – <span>Consult Trends</span></h3>
-                <p><em>Jan - Mar 2024 | Paris, France</em></p>
-                <ul>
-                    <li>Traitement de données mode (styles, couleurs, matériaux)</li>
-                    <li>Développement de modèles ARIMA pour la prévision de tendances</li>
-                    <li>Création de tableaux de bord interactifs (Python & Power BI)</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Stagiaire automatisation – <span>Aivancity</span></h3>
-                <p><em>Juil - Sep 2024 | Paris, France</em></p>
-                <ul>
-                    <li>Web scraping avec Python/Selenium pour automatiser les tâches back-end</li>
-                    <li>Développement d’une interface front-end avec Flask</li>
-                    <li>Mise en place d’une base de données SQL robuste (architecture 3-tiers)</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>Développeur de chatbot – <span>Metapolis</span></h3>
-                <p><em>Jan - Mar 2025 | Paris, France</em></p>
-                <ul>
-                    <li>Création d’un chatbot RAG avec LangChain & LLaMA-3</li>
-                    <li>Connexion à une base Oracle pour répondre aux lycéens d’Île-de-France</li>
-                    <li>Personnalisation selon les besoins éducatifs</li>
-                </ul>
-            </div>
-
-            <div class="job">
-                <h3>ML Développeur – <span>Images & Concept</span></h3>
-                <p><em>Oct - Déc 2024 | Paris, France</em></p>
-                <ul>
-                    <li>Création d’un système de reconnaissance d’émotions pour enfants immunodéficients</li>
-                    <li>Implémentation dans un poisson synthétique</li>
-                    <li>Soutien émotionnel via détection intelligente des émotions</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="formation">
-            <h2>Formation</h2>
-
-            <div class="diplome">
-                <h3>🎓 Master BAC +5 en Intelligence Artificielle et Sciences des données ( RNCP Niveau 7)</h3>
-                <p><strong>Aivancity School for Technology, Business & Society</strong></p>
-                <ul>
-                    <li>Diplôme en cours avec une formation approfondie en analyse de données et Intelligence Artificielle</li>
-                    <li>Projets pratiques axés sur l'analyse de données et la modélisation prédictive</li>
-                </ul>
-            </div>
-
-            <div class="diplome">
-                <h3>🎓 Baccalauréat scientifique, spécialité mathématiques et physique</h3>
-                <p><strong>Lycée Capitaine Charles NTCHORERE</strong></p>
-                <ul>
-                    <li>Mention Bien</li>
-                    <li>Projets en analyse de données et statistiques</li>
-                </ul>
-            </div>
-        </section>
-         <main>
-             
-        <section id="competences">
-            <h2>Compétences</h2>
-
-            <div class="competence-bloc">
-                <h3>🧠 Compétences en IA & Data Science</h3>
-                <ul>
-                    <li>Apprentissage automatique (Machine Learning)</li>
-                    <li>Apprentissage profond (Deep Learning)</li>
-                    <li>Traitement du langage naturel (NLP)</li>
-                    <li>Analyse de séries temporelles</li>
-                    <li>Réduction de dimensionnalité (ACP)</li>
-                    <li>Visualisation de données</li>
-                    <li>Analyse et traitement de données</li>
-                    <li>Automatisation des données</li>
-                    <li>Architecture RAG</li>
-                    <li>Déploiement de modèles</li>
-                    <li>Cloud Computing</li>
-                    <li>Big Data</li>
-                </ul>
-            </div>
-
-            <div class="competence-bloc">
-                <h3>💻 Langages & Outils</h3>
-                <ul>
-                    <li>Python, SQL, R</li>
-                    <li>Power BI, Excel, Git</li>
-                    <li>Docker, Flask, Streamlit, FastAPI</li>
-                    <li>CI/CD, MLflow, Kubernetes</li>
-                    <li>AWS, GCP</li>
-                </ul>
-            </div>
-
-            <div class="competence-bloc">
-                <h3>📚 Bibliothèques Python</h3>
-                <ul>
-                    <li>Pandas, NumPy, SciPy</li>
-                    <li>Matplotlib, Seaborn, Plotly</li>
-                    <li>Scikit-learn, Statsmodels</li>
-                    <li>TensorFlow, Keras, PyTorch</li>
-                    <li>Transformers (HuggingFace)</li>
-                    <li>OpenCV, PyQt, Kivy, pygame</li>
-                    <li>BeautifulSoup, Selenium</li>
-                </ul>
-            </div>
-
-            <div class="competence-bloc">
-                <h3>🤝 Soft Skills</h3>
-                <ul>
-                    <li>Esprit analytique, critique</li>
-                    <li>Communication orale, présentation</li>
-                    <li>Curiosité, créativité</li>
-                    <li>Esprit d’équipe, autonomie</li>
-                    <li>Rigueur, adaptabilité, flexibilité</li>
-                    <li>Éthique en IA</li>
-                </ul>
-            </div>
-
-            <div class="competence-bloc">
-                <h3>🌍 Langues</h3>
-                <ul>
-                    <li>🇫🇷 Français – C1 (langue maternelle)</li>
-                    <li>🇬🇧 Anglais – B2</li>
-                </ul>
-            </div>
-        </section>
-
-        
-        <section id="contact">
-            <h2>Télécharger mon CV</h2>
-            <p>Vous pouvez télécharger mon CV en cliquant ci-dessous :</p>
-            <a href="CV-Yann-DE-NZOGHE_Data_Analyst_Scientist.pdf" download class="download-btn">📄 Télécharger le CV</a>
-        </section>
-
-        <section class="contact">
-            <h2>Contact</h2>
-            <p>Tu peux me retrouver moi ainsi que mes projets sur Github et sur les réseaux  suivantes :</p>
-            <ul class="contact-links">
-                <li>
-                    <a href="https://github.com/Yannozghe" target="_blank">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/yann-de-nzoghe/" target="_blank">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                </li>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-number">01 · DATA & BI</div>
+            <h3 data-i18n="troopyTitle">Analyse de flotte et aide à la décision</h3>
+            <p class="project-context" data-i18n="troopyContext">Troopy · Octobre – décembre 2022</p>
+            <h4 data-i18n="needLabel">Le besoin</h4>
+            <p data-i18n="troopyNeed">Comprendre l’utilisation d’une flotte de véhicules et identifier des améliorations opérationnelles.</p>
+            <h4 data-i18n="contributionLabel">Ma contribution</h4>
+            <ul>
+              <li data-i18n="troopyContribution1">Nettoyage et croisement des données clients et véhicules avec SQL et Excel.</li>
+              <li data-i18n="troopyContribution2">Création de tableaux de bord Power BI pour suivre l’activité.</li>
+              <li data-i18n="troopyContribution3">Analyse des usages et présentation de recommandations aux équipes opérationnelles.</li>
             </ul>
-        </section>
+            <h4 data-i18n="deliverableLabel">Le livrable</h4>
+            <p data-i18n="troopyDeliverable">Des tableaux de bord et des recommandations concernant l’organisation des points de retrait des véhicules.</p>
+            <ul class="tags"><li>SQL</li><li>Excel</li><li>Power BI</li></ul>
+          </article>
 
-    </main>
+          <article class="card project-card">
+            <div class="project-number">02 · DATA & AUTOMATION</div>
+            <h3 data-i18n="automationTitle">Automatisation de processus internes</h3>
+            <p class="project-context" data-i18n="automationContext">Aivancity · Juillet – septembre 2024</p>
+            <h4 data-i18n="needLabel">Le besoin</h4>
+            <p data-i18n="automationNeed">Digitaliser des tâches récurrentes et préparer les données nécessaires aux processus internes.</p>
+            <h4 data-i18n="contributionLabel">Ma contribution</h4>
+            <ul>
+              <li data-i18n="automationContribution1">Développement de workflows Python et de traitements de nettoyage et de transformation.</li>
+              <li data-i18n="automationContribution2">Création d’interfaces Flask dans une architecture de données 3-tiers.</li>
+              <li data-i18n="automationContribution3">Structuration des bases de données et documentation des fonctionnalités.</li>
+            </ul>
+            <h4 data-i18n="deliverableLabel">Le livrable</h4>
+            <p data-i18n="automationDeliverable">Des fonctionnalités applicatives et des traitements automatisés, accompagnés de leur documentation.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>SQL</li></ul>
+          </article>
 
-    <footer>
-        <p>© 2025 Yann DE NZOGHE. Tous droits réservés.</p>
-    </footer>
+          <article class="card project-card">
+            <div class="project-number">03 · GENERATIVE AI</div>
+            <h3 data-i18n="ragTitle">Assistant conversationnel RAG</h3>
+            <p class="project-context" data-i18n="ragContext">Metapolis · Janvier – mars 2025</p>
+            <h4 data-i18n="needLabel">Le besoin</h4>
+            <p data-i18n="ragNeed">Faciliter la recherche et la restitution d’informations en réponse aux questions des utilisateurs.</p>
+            <h4 data-i18n="contributionLabel">Ma contribution</h4>
+            <ul>
+              <li data-i18n="ragContribution1">Développement d’un chatbot RAG en Python avec LangChain et LLaMA-3.</li>
+              <li data-i18n="ragContribution2">Intégration d’une base Oracle pour exploiter les informations disponibles.</li>
+              <li data-i18n="ragContribution3">Adaptation du comportement conversationnel avec les équipes métier.</li>
+            </ul>
+            <h4 data-i18n="deliverableLabel">Le livrable</h4>
+            <p data-i18n="ragDeliverable">Un chatbot connecté aux données et adapté aux besoins identifiés avec les utilisateurs.</p>
+            <ul class="tags"><li>Python</li><li>LangChain</li><li>LLaMA-3</li><li>Oracle</li></ul>
+          </article>
+        </div>
 
+        <p class="note" data-i18n="confidentiality">
+          Confidentialité : le code et les données de certains projets ne sont pas publics. Ces présentations décrivent mes contributions sans exposer les ressources internes. Elles ne constituent pas des démonstrations exécutables.
+        </p>
+      </div>
+    </section>
 
-    <script>
-    // Traductions (version consolidée)
-    const translations = {
-        fr: {
-            home: "Accueil",
-            about: "À propos",
-            contact: "Contact",
-            welcome: "Bienvenue",
-            intro1: "Je suis Yann DE NZOGHE, étudiant en Master 1 en Intelligence Artificielle et Sciences des données à Aivancity Paris-Cachan.",
-            intro2: "Ce portfolio présente mes projets, certifications, formations, compétences, et comment me contacter si mon profil vous intéresse.",
-            experience_title: "Expériences professionnelles",
-            education: "Formation",
-            master_title: "Master BAC +5 en Intelligence Artificielle et Sciences des données",
-            master_1: "Diplôme en cours avec une formation approfondie en analyse de données et Intelligence Artificielle",
-            master_2: "Projets pratiques axés sur l'analyse de données et la modélisation prédictive",
-            bac_title: "Baccalauréat scientifique, spécialité mathématiques et physique",
-            bac_mention: "Mention Bien",
-            bac_project: "Projets en analyse de données et statistiques",
-            rights: "Tous droits réservés."
-        },
-        en: {
-            home: "Home",
-            about: "About",
-            contact: "Contact",
-            welcome: "Welcome",
-            intro1: "I'm Yann DE NZOGHE, a Master's student in AI and Data Science at Aivancity Paris-Cachan.",
-            intro2: "This portfolio presents my projects, certifications, education, skills, and how to contact me if you're interested in my profile.",
-            experience_title: "Professional Experience",
-            education: "Education",
-            master_title: "Master's Degree in AI and Data Science (BAC +5)",
-            master_1: "Ongoing degree with deep training in data analysis and Artificial Intelligence",
-            master_2: "Practical projects focused on data analysis and predictive modeling",
-            bac_title: "Scientific Baccalauréat, Math & Physics specialization",
-            bac_mention: "Honors: Bien",
-            bac_project: "Projects in data analysis and statistics",
-            rights: "All rights reserved."
-        }
-    };
+    <section id="competences">
+      <div class="container">
+        <span class="eyebrow" data-i18n="skillsEyebrow">Outils et méthodes</span>
+        <h2 data-i18n="skillsTitle">Mes domaines de pratique</h2>
+        <div class="skill-grid">
+          <article class="card">
+            <h3 data-i18n="skillDataTitle">Analyse de données & BI</h3>
+            <p data-i18n="skillDataText">Python, Pandas, SQL, Excel et Power BI : préparation des données, analyse de tendances, indicateurs et tableaux de bord.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skillAutomationTitle">Automatisation & développement</h3>
+            <p data-i18n="skillAutomationText">Flask, workflows Python, pipelines de traitement, bases de données et architecture applicative 3-tiers.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skillAITitle">IA générative & NLP</h3>
+            <p data-i18n="skillAIText">LangChain, RAG, LLaMA-3, Oracle, analyse de sentiments et expérimentation de modèles locaux avec Ollama.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="skillMLTitle">Machine Learning & vision</h3>
+            <p data-i18n="skillMLText">Scikit-learn, TensorFlow, Keras, OpenCV et YOLOv5 : classification, comparaison de modèles et analyse d’images.</p>
+          </article>
+        </div>
+        <p class="note" data-i18n="languages">Langues : français — langue maternelle ; anglais — B2.</p>
+      </div>
+    </section>
 
-    // Gestionnaire de langue (optimisé)
-    function setupLanguageSelector() {
-        const selector = document.getElementById("languageSelector");
-        if (selector) {
-            selector.addEventListener("change", changeLanguage);
-        }
-    }
+    <section id="experience">
+      <div class="container">
+        <span class="eyebrow" data-i18n="experienceEyebrow">Expériences et projets</span>
+        <h2 data-i18n="experienceTitle">Mon parcours</h2>
+        <p class="section-intro" data-i18n="experienceIntro">
+          Mes contributions, présentées de la plus récente à la plus ancienne. Les projets académiques et les missions de la Clinique de l’IA sont identifiés.
+        </p>
 
-    function changeLanguage() {
-         const selector = document.getElementById("languageSelector");
-        selector.addEventListener("change", changeLanguage);
+        <div class="timeline">
+          <article class="job">
+            <h3 data-i18n="jobMetaTitle">AI Chatbot Developer — Metapolis</h3>
+            <p class="meta" data-i18n="jobMetaDate">Janvier – mars 2025</p>
+            <ul>
+              <li data-i18n="jobMeta1">Développement d’un chatbot RAG avec Python, LangChain et LLaMA-3.</li>
+              <li data-i18n="jobMeta2">Intégration d’Oracle et adaptation du comportement aux besoins métier.</li>
+            </ul>
+          </article>
 
-        function changeLanguage() {
-            const lang = selector.value;
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
-                el.textContent = translations[lang][key];
-            });
-        }
-    }
-     
+          <article class="job">
+            <h3 data-i18n="jobVisionTitle">AI Engineer — Groupe Image & Concept</h3>
+            <p class="meta" data-i18n="jobVisionDate">Octobre – décembre 2024</p>
+            <ul>
+              <li data-i18n="jobVision1">Développement d’une application de détection d’émotions faciales en temps réel, intégrée à un dispositif robotique destiné à des enfants hospitalisés.</li>
+              <li data-i18n="jobVision2">Utilisation de TensorFlow, Keras, YOLOv5 et OpenCV ; comparaison de modèles et création d’interfaces Flask / Streamlit.</li>
+            </ul>
+          </article>
 
-    // Navigation fluide et highlight
-        document.addEventListener('DOMContentLoaded', function() {
-            // Smooth scrolling pour les liens d'ancrage
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80, // Ajustez selon la hauteur de votre header
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
+          <article class="job">
+            <h3 data-i18n="jobAutomationTitle">Automation & Data Engineer — Aivancity</h3>
+            <p class="meta" data-i18n="jobAutomationDate">Juillet – septembre 2024</p>
+            <ul>
+              <li data-i18n="jobAutomation1">Développement de traitements de données, de workflows automatisés et d’interfaces Flask.</li>
+              <li data-i18n="jobAutomation2">Structuration d’une architecture 3-tiers et documentation des fonctionnalités.</li>
+            </ul>
+          </article>
 
-            // Highlight de la section active
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.header-nav a');
+          <article class="job">
+            <h3 data-i18n="jobTrendsTitle">Data Analyst — Consult Trends</h3>
+            <p class="meta" data-i18n="jobTrendsDate">Janvier – mars 2024</p>
+            <ul>
+              <li data-i18n="jobTrends1">Analyse de données mode multi-sources et prévision des tendances saisonnières avec ARIMA.</li>
+              <li data-i18n="jobTrends2">Création de tableaux de bord Python / Power BI et automatisation de la préparation des rapports.</li>
+            </ul>
+          </article>
 
-            window.addEventListener('scroll', function() {
-                let current = '';
-                
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.clientHeight;
-                    
-                    if (window.scrollY >= (sectionTop - 200)) {
-                        current = section.getAttribute('id');
-                    }
-                });
+          <article class="job">
+            <h3 data-i18n="jobPitchTitle">NLP Data Analyst — Projet Pitchboy</h3>
+            <p class="meta" data-i18n="jobPitchDate">Septembre – décembre 2023 · Clinique de l’IA, Aivancity</p>
+            <ul>
+              <li data-i18n="jobPitch1">Prétraitement de données non structurées et analyse de sentiments dans des interactions texte et vidéo.</li>
+              <li data-i18n="jobPitch2">Fine-tuning de modèles NLP préentraînés et production de rapports analytiques.</li>
+            </ul>
+          </article>
 
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${current}`) {
-                        link.classList.add('active');
-                    }
-                });
-            });
+          <article class="job">
+            <h3 data-i18n="jobLegalTitle">Machine Learning — Projet d’analyse de décisions juridiques</h3>
+            <p class="meta" data-i18n="jobLegalDate">2023 · Projet Aivancity</p>
+            <ul>
+              <li data-i18n="jobLegal1">Collecte de décisions via API et structuration des données.</li>
+              <li data-i18n="jobLegal2">Classification avec Scikit-learn, sélection de variables, évaluation et visualisations interactives.</li>
+            </ul>
+          </article>
 
-            // Active la première section au chargement
-            if (window.location.hash) {
-                const target = document.querySelector(window.location.hash);
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'auto'
-                    });
-                }
-            }
+          <article class="job">
+            <h3 data-i18n="jobAtosTitle">Coordination d’un projet de données vocales — Projet Atos</h3>
+            <p class="meta" data-i18n="jobAtosDate">Janvier – mars 2023 · Clinique de l’IA, Aivancity</p>
+            <ul>
+              <li data-i18n="jobAtos1">Coordination de la constitution d’un corpus vocal multilocuteur en français et en anglais.</li>
+              <li data-i18n="jobAtos2">Collecte, filtrage, catégorisation, transcription et documentation du corpus livré au client.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <h3 data-i18n="jobTroopyTitle">Data Analyst — Troopy</h3>
+            <p class="meta" data-i18n="jobTroopyDate">Octobre – décembre 2022</p>
+            <ul>
+              <li data-i18n="jobTroopy1">Analyse de données clients et véhicules avec SQL et Excel ; création de tableaux de bord Power BI.</li>
+              <li data-i18n="jobTroopy2">Présentation de recommandations aux équipes opérationnelles concernant les points de retrait.</li>
+            </ul>
+          </article>
+        </div>
+
+        <details>
+          <summary data-i18n="academicSummary">Autres projets académiques et personnels</summary>
+          <article class="job">
+            <h3 data-i18n="academicRagTitle">Chatbot d’interrogation d’une base Oracle</h3>
+            <p data-i18n="academicRagText">Projet Aivancity distinct de l’expérience Metapolis : traduction de questions en requêtes SQL avec LangChain, expérimentation de modèles OpenAI et de modèles locaux via Ollama.</p>
+          </article>
+          <article class="job">
+            <h3 data-i18n="academicSparkTitle">Traitement distribué — Apache Spark</h3>
+            <p data-i18n="academicSparkText">Manipulation de DataFrames distribués, analyse des performances des traitements et documentation des travaux.</p>
+          </article>
+          <article class="job">
+            <h3 data-i18n="academicGovernanceTitle">Gouvernance des données</h3>
+            <p data-i18n="academicGovernanceText">Étude des principes de qualité des données, des politiques de gestion et des enjeux RGPD ; structuration de référentiels et recommandations.</p>
+          </article>
+          <article class="job">
+            <h3 data-i18n="academicPortfolioTitle">Portfolio personnel</h3>
+            <p data-i18n="academicPortfolioText">Développement de ce site avec HTML, CSS et JavaScript pour présenter mon parcours et mes réalisations.</p>
+            <a href="https://github.com/Yannozghe/Yannozghe.github.io" target="_blank" rel="noopener noreferrer" data-i18n="portfolioSource">Consulter le dépôt du portfolio</a>
+          </article>
+        </details>
+      </div>
+    </section>
+
+    <section id="formation">
+      <div class="container">
+        <span class="eyebrow" data-i18n="educationEyebrow">Formation</span>
+        <h2 data-i18n="educationTitle">Un parcours orienté Data & IA</h2>
+        <div class="education-grid">
+          <article class="card">
+            <h3 data-i18n="masterTitle">Master Intelligence Artificielle & Sciences des données</h3>
+            <p><strong>Aivancity School for Technology, Business & Society</strong></p>
+            <p class="muted" data-i18n="masterText">Formation en cours : analyse de données, apprentissage automatique, développement informatique et projets appliqués.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="bacTitle">Baccalauréat scientifique</h3>
+            <p><strong>Lycée Capitaine Charles NTCHORERE</strong></p>
+            <p class="muted" data-i18n="bacText">Spécialité mathématiques et physique · Mention Bien.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="container">
+        <div class="card">
+          <span class="eyebrow" data-i18n="cvEyebrow">Mon parcours en un document</span>
+          <h2 data-i18n="cvTitle">Mon CV</h2>
+          <p class="muted" data-i18n="cvText">Retrouvez une synthèse de mon parcours, de mes compétences et de mes réalisations.</p>
+          <!-- Le PDF doit être placé dans le dossier cv, avec exactement ce nom. -->
+          <a class="button" href="cv/CV-Yann-DE-NZOGHE.pdf" download data-i18n="downloadCV">Télécharger mon CV — PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-section">
+          <span class="eyebrow" data-i18n="contactEyebrow">Échangeons</span>
+          <h2 data-i18n="contactTitle">Un projet Data, BI ou IA dans votre équipe ?</h2>
+          <p data-i18n="contactText">Je recherche une alternance ou un stage alterné. Je serais heureux de vous présenter mes réalisations et d’échanger sur vos besoins.</p>
+          <div class="actions">
+            <a class="button" href="mailto:yannoel2002@gmail.com">yannoel2002@gmail.com</a>
+            <a class="button secondary" href="tel:+33751327006">+33 7 51 32 70 06</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/yann-de-nzoghe/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="button secondary" href="https://github.com/Yannozghe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year">2026</span> Yann DE NZOGHE ·
+      <span data-i18n="footerText">Portfolio Data, BI & IA</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const english = {
+        skip: "Skip to content",
+        navLabel: "Main navigation",
+        languageLabel: "Website language",
+        navProfile: "Profile",
+        navProjects: "Projects",
+        navSkills: "Skills",
+        navExperience: "Experience",
+        navEducation: "Education",
+        navContact: "Contact",
+        menu: "Menu",
+        heroEyebrow: "Portfolio · Yann DE NZOGHE",
+        heroTitle: "Data, Business Intelligence & Python automation",
+        heroIntro: "I am a Master's student in Artificial Intelligence & Data Science at Aivancity. I prepare and analyse data, build dashboards and develop generative AI applications.",
+        heroApproach: "My experience combines technical development, understanding business needs and communicating results.",
+        availabilityTitle: "Seeking an apprenticeship or a study-compatible internship",
+        availabilityDetails: "3 weeks at the company / 1 week at school · Cachan, Paris region",
+        viewProjects: "Explore my work",
+        viewCV: "Download my CV",
+        contactMe: "Contact me",
+        photoAlt: "Portrait of Yann DE NZOGHE",
+        projectsEyebrow: "From needs to deliverables",
+        projectsTitle: "Three examples of my work",
+        projectsIntro: "Examples of my contributions to data analysis, automation and artificial intelligence.",
+        needLabel: "The need",
+        contributionLabel: "My contribution",
+        deliverableLabel: "The deliverable",
+        troopyTitle: "Fleet analysis and decision support",
+        troopyContext: "Troopy · October – December 2022",
+        troopyNeed: "Understand vehicle fleet usage and identify opportunities to improve operations.",
+        troopyContribution1: "Cleaned and combined customer and vehicle data using SQL and Excel.",
+        troopyContribution2: "Built Power BI dashboards to monitor activity.",
+        troopyContribution3: "Analysed usage and presented recommendations to operational teams.",
+        troopyDeliverable: "Dashboards and recommendations on the organisation of vehicle pickup locations.",
+        automationTitle: "Internal process automation",
+        automationContext: "Aivancity · July – September 2024",
+        automationNeed: "Digitalise recurring tasks and prepare the data needed for internal processes.",
+        automationContribution1: "Developed Python workflows and data cleaning and transformation processes.",
+        automationContribution2: "Built Flask interfaces within a three-tier data architecture.",
+        automationContribution3: "Structured databases and documented the developed features.",
+        automationDeliverable: "Application features and automated processes, supported by documentation.",
+        ragTitle: "RAG conversational assistant",
+        ragContext: "Metapolis · January – March 2025",
+        ragNeed: "Help users find information and receive relevant answers to their questions.",
+        ragContribution1: "Developed a Python RAG chatbot using LangChain and LLaMA-3.",
+        ragContribution2: "Integrated an Oracle database to use available information.",
+        ragContribution3: "Adapted conversational behaviour in collaboration with business teams.",
+        ragDeliverable: "A chatbot connected to data and adapted to needs identified with users.",
+        confidentiality: "Confidentiality: some project code and data are not public. These descriptions explain my contributions without exposing internal resources. They are not executable demonstrations.",
+        skillsEyebrow: "Tools and methods",
+        skillsTitle: "My areas of practice",
+        skillDataTitle: "Data analysis & BI",
+        skillDataText: "Python, Pandas, SQL, Excel and Power BI: data preparation, trend analysis, metrics and dashboards.",
+        skillAutomationTitle: "Automation & development",
+        skillAutomationText: "Flask, Python workflows, data pipelines, databases and three-tier application architecture.",
+        skillAITitle: "Generative AI & NLP",
+        skillAIText: "LangChain, RAG, LLaMA-3, Oracle, sentiment analysis and experimentation with local models using Ollama.",
+        skillMLTitle: "Machine Learning & vision",
+        skillMLText: "Scikit-learn, TensorFlow, Keras, OpenCV and YOLOv5: classification, model comparison and image analysis.",
+        languages: "Languages: French — native; English — B2.",
+        experienceEyebrow: "Experience and projects",
+        experienceTitle: "My background",
+        experienceIntro: "My contributions, from most recent to oldest. Academic projects and AI Clinic projects are explicitly identified.",
+        jobMetaTitle: "AI Chatbot Developer — Metapolis",
+        jobMetaDate: "January – March 2025",
+        jobMeta1: "Developed a RAG chatbot using Python, LangChain and LLaMA-3.",
+        jobMeta2: "Integrated Oracle and adapted the chatbot's behaviour to business needs.",
+        jobVisionTitle: "AI Engineer — Groupe Image & Concept",
+        jobVisionDate: "October – December 2024",
+        jobVision1: "Developed a real-time facial emotion detection application integrated into a robotic device intended for hospitalised children.",
+        jobVision2: "Used TensorFlow, Keras, YOLOv5 and OpenCV; compared models and built Flask / Streamlit interfaces.",
+        jobAutomationTitle: "Automation & Data Engineer — Aivancity",
+        jobAutomationDate: "July – September 2024",
+        jobAutomation1: "Developed data processes, automated workflows and Flask interfaces.",
+        jobAutomation2: "Structured a three-tier architecture and documented application features.",
+        jobTrendsTitle: "Data Analyst — Consult Trends",
+        jobTrendsDate: "January – March 2024",
+        jobTrends1: "Analysed fashion data from multiple sources and forecast seasonal trends using ARIMA.",
+        jobTrends2: "Built Python / Power BI dashboards and automated report preparation.",
+        jobPitchTitle: "NLP Data Analyst — Pitchboy project",
+        jobPitchDate: "September – December 2023 · AI Clinic, Aivancity",
+        jobPitch1: "Preprocessed unstructured data and analysed sentiment in text and video interactions.",
+        jobPitch2: "Fine-tuned pretrained NLP models and produced analytical reports.",
+        jobLegalTitle: "Machine Learning — Legal decision analysis project",
+        jobLegalDate: "2023 · Aivancity project",
+        jobLegal1: "Collected legal decisions through an API and structured the data.",
+        jobLegal2: "Performed classification with Scikit-learn, feature selection, evaluation and interactive visualisation.",
+        jobAtosTitle: "Speech data project coordination — Atos project",
+        jobAtosDate: "January – March 2023 · AI Clinic, Aivancity",
+        jobAtos1: "Coordinated the creation of a French / English multi-speaker speech corpus.",
+        jobAtos2: "Collected, filtered, categorised, transcribed and documented the corpus delivered to the client.",
+        jobTroopyTitle: "Data Analyst — Troopy",
+        jobTroopyDate: "October – December 2022",
+        jobTroopy1: "Analysed customer and vehicle data using SQL and Excel; built Power BI dashboards.",
+        jobTroopy2: "Presented recommendations on pickup locations to operational teams.",
+        academicSummary: "Other academic and personal projects",
+        academicRagTitle: "Oracle database conversational interface",
+        academicRagText: "An Aivancity project distinct from the Metapolis experience: translated questions into SQL queries with LangChain and experimented with OpenAI models and local models through Ollama.",
+        academicSparkTitle: "Distributed processing — Apache Spark",
+        academicSparkText: "Worked with distributed DataFrames, analysed processing performance and documented the work.",
+        academicGovernanceTitle: "Data governance",
+        academicGovernanceText: "Studied data quality principles, data management policies and GDPR issues; structured reference data and presented recommendations.",
+        academicPortfolioTitle: "Personal portfolio",
+        academicPortfolioText: "Developed this website using HTML, CSS and JavaScript to present my background and work.",
+        portfolioSource: "View the portfolio repository",
+        educationEyebrow: "Education",
+        educationTitle: "A background focused on Data & AI",
+        masterTitle: "Master's programme in Artificial Intelligence & Data Science",
+        masterText: "Currently studying data analysis, machine learning and software development, with applied projects.",
+        bacTitle: "Scientific Baccalaureate",
+        bacText: "Mathematics and physics specialisation · Mention Bien.",
+        cvEyebrow: "My background in one document",
+        cvTitle: "My CV",
+        cvText: "A summary of my background, skills and work.",
+        downloadCV: "Download my CV — PDF",
+        contactEyebrow: "Let's talk",
+        contactTitle: "Working on Data, BI or AI projects?",
+        contactText: "I am seeking an apprenticeship or a study-compatible internship. I would be happy to discuss my work and your team's needs.",
+        footerText: "Data, BI & AI portfolio"
+      };
+
+      const french = {};
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        french[element.dataset.i18n] = element.textContent.trim();
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        french[element.dataset.i18nAria] = element.getAttribute("aria-label");
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+        french[element.dataset.i18nAlt] = element.getAttribute("alt");
+      });
+
+      const translations = { fr: french, en: english };
+      const selector = document.getElementById("languageSelector");
+
+      function setLanguage(language) {
+        const lang = language === "en" ? "en" : "fr";
+        const dictionary = translations[lang];
+
+        document.documentElement.lang = lang;
+        selector.value = lang;
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+          const key = element.dataset.i18n;
+          element.textContent = dictionary[key] ?? french[key];
         });
-        
 
-      
-      
-    </script>
+        document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+          const key = element.dataset.i18nAria;
+          element.setAttribute("aria-label", dictionary[key] ?? french[key]);
+        });
+
+        document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+          const key = element.dataset.i18nAlt;
+          element.setAttribute("alt", dictionary[key] ?? french[key]);
+        });
+
+        try { localStorage.setItem("portfolio-language", lang); } catch (_) {}
+      }
+
+      selector.addEventListener("change", event => setLanguage(event.target.value));
+
+      let initialLanguage = "fr";
+      try { initialLanguage = localStorage.getItem("portfolio-language") || "fr"; } catch (_) {}
+      setLanguage(initialLanguage);
+
+      const menuButton = document.getElementById("menuToggle");
+      const navigation = document.getElementById("navigation");
+
+      function closeMenu() {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navigation.classList.contains("open")) {
+          closeMenu();
+          menuButton.focus();
+        }
+      });
+
+      document.addEventListener("click", event => {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 700) closeMenu();
+      });
+
+      const sectionLinks = Array.from(navigation.querySelectorAll('a[href^="#"]'));
+      const trackedSections = sectionLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      let scrollPending = false;
+
+      function updateActiveSection() {
+        let currentId = trackedSections[0]?.id;
+        const offset = document.querySelector("header").offsetHeight + 50;
+
+        trackedSections.forEach(section => {
+          if (section.getBoundingClientRect().top <= offset) currentId = section.id;
+        });
+
+        sectionLinks.forEach(link => {
+          if (link.getAttribute("href") === "#" + currentId) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        scrollPending = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!scrollPending) {
+          scrollPending = true;
+          requestAnimationFrame(updateActiveSection);
+        }
+      }, { passive: true });
+
+      updateActiveSection();
+
+      const photo = document.getElementById("profilePhoto");
+      const placeholder = document.getElementById("photoPlaceholder");
+      let triedRootPhoto = false;
+
+      function handlePhotoError() {
+        if (!triedRootPhoto) {
+          triedRootPhoto = true;
+          photo.src = "profile-pic.png";
+        } else {
+          photo.hidden = true;
+          placeholder.hidden = false;
+        }
+      }
+
+      photo.addEventListener("error", handlePhotoError);
+      if (photo.complete && photo.naturalWidth === 0) handlePhotoError();
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
