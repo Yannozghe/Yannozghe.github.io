@@ -4,7 +4,7 @@
 ---
 
 ## 🙋‍♂️ À propos de moi
-🎓 Actuellement étudiant en **Bachelor Informatique** à **Aivancity School for Technology Businesss & Society**, je suis passionné par la **data science**, l’**intelligence artificielle**, et le **cloud computing**.  
+🎓 Actuellement étudiant à **Aivancity School for Technology Businesss & Society**, je suis passionné par la **data science**, l’**intelligence artificielle**, et le **cloud computing**.  
 💡 J’aime travailler sur des projets qui allient **analyse de données** et **technologies innovantes** pour résoudre des problèmes concrets.  
 🌍 Ouvert aux **opportunités professionnelles** en alternance dans le domaine de la data et de l’IA.
 
